@@ -26,14 +26,18 @@ extern const uint8_t akhir[] asm("_binary_x509_crt_bundle_end");
 struct Balasan { char teks[600]; };
 QueueHandle_t kotakPerintah, kotakBalasan, kotakKabar, kotakCatatan;  // penghubung kedua tugas
 
+uint32_t umurAlat() { return esp_timer_get_time() / 1000000; }  // detik sejak alat menyala
+
 // Cuma diubah di tugas 2, waktu tugas 1 sedang menunggu balasannya. Jadi aman dibaca keduanya.
 Jadwal jadwal;
 AturanSuhu aturan;          // yang dipakai cuma salah satu: jadwal atau suhu
 Perintah draf;              // menunggu dijawab "ya"
+uint32_t drafSejak = 0;
+const uint32_t DRAF_BASI = 12 * 3600;  // detik. Tidak dijawab selama ini berarti tidak jadi
+bool adaDraf() { return draf.aksi != TOLAK && umurAlat() - drafSejak < DRAF_BASI; }
 
 // ===== Tugas 1: menunggu pesan. Tidak pernah menyentuh relay. =====
 
-uint32_t umurAlat() { return esp_timer_get_time() / 1000000; }  // detik sejak alat menyala
 
 // Catatan yang sedang dikirim. Baru dilupakan setelah server bilang sudah dicatat.
 const int SEKALI_KIRIM = 24;
@@ -60,7 +64,7 @@ int tanyaServer(const String &balas, String &jawaban) {
     JsonArray a = req["aturan"].to<JsonArray>();
     if (aturan.nyala) { a.add(aturan.nyala); a.add(aturan.mati); }
   }
-  if (draf.aksi != TOLAK) req["menunggu"] = true;  // masih ada pertanyaan, jangan ditimpa saran
+  if (adaDraf()) req["menunggu"] = true;  // masih ada pertanyaan, jangan ditimpa saran
   siapkanKiriman();
   if (jumlahKiriman) {
     JsonArray catatan = req["catatan"].to<JsonArray>();
@@ -267,8 +271,11 @@ String teksAturan(const AturanSuhu &a) {
 
 // Balasannya dibuat setelah relay bergerak, dari keadaan yang sebenarnya.
 String jalankan(const Perintah &p) {
-  Perintah menunggu = draf;
-  draf = Perintah();  // "ya" cuma berlaku untuk pertanyaan yang baru saja
+  Perintah menunggu = adaDraf() ? draf : Perintah();
+  // Bertanya atau menyuruh kipas tidak membatalkan pertanyaan yang belum dijawab
+  bool biasa = p.aksi == CEK || p.aksi == LIHAT || p.aksi == NYALA || p.aksi == MATI;
+  if (!biasa) draf = Perintah();
+  if (p.aksi == JADWAL || p.aksi == SUHU) drafSejak = umurAlat();
   struct tm t;
   switch (p.aksi) {
     case NYALA: dinyalakanOrang(p.menit * 60UL); return keadaan();

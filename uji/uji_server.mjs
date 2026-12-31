@@ -165,7 +165,7 @@ kini("2027-01-01 07:01"); isiBuku(24, SERING); ai = 0; cek("besoknya tidak mengu
 kini("2027-01-08 07:02"); isiBuku(24, SERING); cek("seminggu kemudian boleh lagi", minta({ aturan: A }).mati, 27);
 const cadangan = "Dalam 24 jam terakhir kipas menyala sendiri 24 kali. Kalau matinya lebih dingin sedikit, kipasnya tidak terlalu sering nyala-mati.";
 for (const [n, o] of [["AI menulis angka", { pilih: 1, guna: "Hemat 50 persen." }], ["AI memilih nomor aneh", { pilih: 9, guna: "Bagus." }], ["AI menjawab ngawur", "halo"], ["AI menjawab null", "null"], ["kalimat kepanjangan", { pilih: 1, guna: "a".repeat(111) }], ["kalimat bukan tulisan", { pilih: 1, guna: 5 }]]) { lupa(); jawab(o); cek(n + ", dipakai kalimat program", sar(minta({ aturan: A })), [30, 27, cadangan]); }
-lupa(); jawab({ pilih: 1, guna: "x", nyala: 99, mati: 1 }); cek("AI tidak bisa mengubah angka aturannya", sar(minta({ aturan: A })), [30, 27, "Dalam 24 jam terakhir kipas menyala sendiri 24 kali. x"]);
+lupa(); jawab({ pilih: 1, guna: "x", nyala: 99, mati: 1 }); cek("AI tidak bisa mengubah angka aturannya", sar(minta({ aturan: A })), [30, 27, "Dalam 24 jam terakhir kipas menyala sendiri 24 kali. X."]);
 lupa(); balas = { kode: 402, isi: "" }; cek("saldo habis, sarannya tetap ada", sar(minta({ aturan: A }))[2], cadangan);
 lupa(); jawab({ pilih: 1, guna: "x" }); g.sifat["PAKAI_kamar-adit"] = "2027-01-08 50"; cek("jatah habis, tanpa AI", [sar(minta({ aturan: A }))[2], ai], [cadangan, 0]); delete g.sifat["PAKAI_kamar-adit"];
 lupa(); g.buku.rusak = true; cek("buku rusak, kipas tetap bisa disuruh", minta({ aturan: A }), KOSONG); g.buku.rusak = false;

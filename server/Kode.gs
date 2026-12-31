@@ -442,10 +442,10 @@ function cariUsulan(buku, [nyala, mati]) {
   if (nyala && r && menit >= 12 * 60) {
     const sendiri = r.kali - sehari.reduce((n, b) => n + b.orang, 0);
     if (sendiri >= 10 && nyala - mati < 4)
-      usulan.push({ nyala, mati: mati - 1, sebab: "Dalam " + lama(menit) + " terakhir kipas menyala sendiri " + sendiri + " kali.", guna: "Kalau matinya lebih dingin sedikit, kipasnya tidak terlalu sering nyala-mati." });
+      usulan.push({ nyala, mati: mati - 1, sebab: "Dalam " + Math.round(menit / 60) + " jam terakhir kipas menyala sendiri " + sendiri + " kali.", guna: "Kalau matinya lebih dingin sedikit, kipasnya tidak terlalu sering nyala-mati." });
     if (r.menit >= menit * 0.95 && r.dingin.suhu > mati) {
       const baru = Math.ceil(r.dingin.suhu);
-      usulan.push({ nyala: Math.max(nyala, baru + 1), mati: baru, sebab: "Dalam " + lama(menit) + " terakhir kipas hampir tidak pernah berhenti. Suhu paling dinginnya " + koma(r.dingin.suhu) + "°C, jadi angka mati " + derajat(mati) + " tidak pernah tercapai.", guna: "Dengan angka yang bisa tercapai, kipasnya sempat istirahat." });
+      usulan.push({ nyala: Math.max(nyala, baru + 1), mati: baru, sebab: "Dalam " + Math.round(menit / 60) + " jam terakhir kipas hampir tidak pernah berhenti. Suhu paling dinginnya " + koma(r.dingin.suhu) + "°C, jadi angka mati " + derajat(mati) + " tidak pernah tercapai.", guna: "Dengan angka yang bisa tercapai, kipasnya sempat istirahat." });
     }
   }
   const orang = buku.filter((b) => b.orang > 0 && typeof b.suhu === "number" && b.waktu > Math.max(sejak, kini - 7 * SEHARI));
@@ -463,6 +463,8 @@ const SARAN = `Kamu memilih satu usulan untuk aturan kipas di kamar. Jawab satu 
 - guna: satu kalimat pendek, paling banyak 12 kata, bahasa Indonesia yang santai, tentang apa gunanya usulan itu untuk penghuni.
 - Faktanya sudah ditulis program, jadi jangan diulang. Tanpa angka, tanpa bertanya, tanpa menebak sebab.`;
 
+const kalimatRapi = (t) => t[0].toUpperCase() + t.slice(1) + (/[.!]$/.test(t) ? "" : ".");
+
 // AI cuma memilih nomor dan menulis satu kalimat tanpa angka. Fakta dan aturannya tetap dari cariUsulan.
 // Dulu AI boleh menulis faktanya juga, dan 32 derajat pernah menjadi "menyala 32 kali".
 function sarankan(usulan, pakaiAI) {
@@ -470,7 +472,7 @@ function sarankan(usulan, pakaiAI) {
   const { teks } = pakaiAI ? panggilAI(SARAN, usulan.map((u, i) => "USULAN " + (i + 1) + ": nyala " + u.nyala + ", mati " + u.mati + ". " + u.sebab + " " + u.guna).join("\n"), { response_format: { type: "json_object" } }) : {};
   try {
     const j = JSON.parse(teks), u = usulan[j.pilih - 1];
-    if (u && typeof j.guna === "string" && j.guna.trim() && j.guna.length <= 110 && !/\d/.test(j.guna)) { pilihan = u; guna = j.guna.trim(); }
+    if (u && typeof j.guna === "string" && j.guna.trim() && j.guna.length <= 110 && !/\d/.test(j.guna)) { pilihan = u; guna = kalimatRapi(j.guna.trim()); }
   } catch (_) {}  // jawabannya rusak? Pakai usulan pertama dengan kalimat dari program
   const simpan = PropertiesService.getScriptProperties(), pernah = JSON.parse(simpan.getProperty("SARAN_PERNAH") || "{}");
   for (const k in pernah) if (Date.now() - pernah[k] > 7 * SEHARI) delete pernah[k];
