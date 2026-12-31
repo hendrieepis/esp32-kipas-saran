@@ -29,4 +29,4 @@
 - [RelayAman](https://github.com/hendrieepis/RelayAman)
 - [Dokumentasi DeepSeek](https://api-docs.deepseek.com/)
 
-Ini lanjutan dari [episode 7, kipas yang punya buku catatan](https://hendrieepis.github.io/esp32-buku-catatan/).
+Videonya: [episode 8 seri ESP32 + AI](https://youtu.be/EmFRVJ7HwFs). Ini lanjutan dari [episode 7, kipas yang punya buku catatan](https://hendrieepis.github.io/esp32-buku-catatan/).

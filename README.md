@@ -25,4 +25,4 @@ DEEPSEEK_API_KEY=... node uji/uji_kalimat.mjs        # tiap kalimat 5 kali
 DEEPSEEK_API_KEY=... node uji/uji_saran.mjs          # saran dari catatan tiruan
 ```
 
-Lanjutan dari [esp32-buku-catatan](https://github.com/hendrieepis/esp32-buku-catatan). Lisensi: [MIT](LICENSE).
+Video: [episode 8 seri ESP32 + AI](https://youtu.be/EmFRVJ7HwFs). Lanjutan dari [esp32-buku-catatan](https://github.com/hendrieepis/esp32-buku-catatan). Lisensi: [MIT](LICENSE).
