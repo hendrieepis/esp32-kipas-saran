@@ -486,7 +486,7 @@ function sarankan(usulan, pakaiAI) {
 // Membuat Google Sheets baru untuk buku catatannya. Cukup sekali.
 function buatBuku() {
   const simpan = PropertiesService.getScriptProperties();
-  if (simpan.getProperty("BUKU")) {  // dari episode 7? Tinggal ditambah satu judul kolom
+  if (simpan.getProperty("BUKU")) {  // dari episode 8? Tinggal ditambah satu judul kolom
     const lama = SpreadsheetApp.openById(simpan.getProperty("BUKU"));
     lama.getSheets()[0].getRange("F1").setValue(KOLOM[5]);
     return console.log("Bukunya sudah ada: " + lama.getUrl());

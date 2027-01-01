@@ -1,6 +1,6 @@
 # Yang disiapkan
 
-Barangnya **sama persis dengan episode 7**. Tidak ada yang perlu dibeli lagi.
+Barangnya **sama persis dengan episode 8**. Tidak ada yang perlu dibeli lagi.
 
 | Barang | Keterangan |
 |---|---|
@@ -21,7 +21,7 @@ Tipe ESP32 lain juga bisa, tapi `PIN_RELAY`, `PIN_TOMBOL`, `PIN_SENSOR`, dan isi
 | Keadaan kalian | Mulai dari |
 |---|---|
 | Baru mulai di episode ini | [langkah 1](langkah.md#1-ambil-programnya), kerjakan semuanya |
-| Alat episode 7 sudah jalan | [jalan pintas](langkah.md#jalan-pintas-dari-episode-7) |
+| Alat episode 8 sudah jalan | [jalan pintas](langkah.md#jalan-pintas-dari-episode-8) |
 
 ## Istilah yang akan muncul
 

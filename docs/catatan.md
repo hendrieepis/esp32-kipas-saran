@@ -16,7 +16,7 @@
 |---|---|
 | Saran datang, dijawab "ya", lalu kipas mengikuti aturan baru | berhasil di papan, dengan server, Telegram, catatan, dan suhu tiruan |
 | Draf kedaluwarsa | berhasil di papan, dengan batas yang dipendekkan jadi 12 detik |
-| Memasang di server Google asli yang sudah berisi episode 7 | berhasil, "ada saran nggak" dijawab "Belum ada saran" |
+| Memasang di server Google asli yang sudah berisi episode 8 | berhasil, "ada saran nggak" dijawab "Belum ada saran" |
 | 75 kalimat ke AI asli, masing-masing 5 kali | benar semua di pengujian terakhir. AI tetap bisa salah |
 | 4 keadaan ke AI asli dengan catatan tiruan, masing-masing 5 kali | usulannya benar semua, dan tidak ada angka di kalimat AI |
 | Saran dari catatan asli | belum dicatat |
@@ -29,4 +29,4 @@
 - [RelayAman](https://github.com/hendrieepis/RelayAman)
 - [Dokumentasi DeepSeek](https://api-docs.deepseek.com/)
 
-Videonya: [episode 8 seri ESP32 + AI](https://youtu.be/EmFRVJ7HwFs). Ini lanjutan dari [episode 7, kipas yang punya buku catatan](https://hendrieepis.github.io/esp32-buku-catatan/).
+Videonya: [episode 9 seri ESP32 + AI](https://youtu.be/SdH8Mn7PvUg). Ini lanjutan dari [episode 8, kipas yang punya buku catatan](https://hendrieepis.github.io/esp32-buku-catatan/).

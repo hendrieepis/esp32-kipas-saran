@@ -1,6 +1,6 @@
 # Bedah kode alat
 
-Alatnya berubah sedikit. Dia cuma memberi tahu server keadaannya, dan menahan usulan sampai kalian menjawab. Bagian lain sama dengan [episode 7](https://hendrieepis.github.io/esp32-buku-catatan/kode-alat/).
+Alatnya berubah sedikit. Dia cuma memberi tahu server keadaannya, dan menahan usulan sampai kalian menjawab. Bagian lain sama dengan [episode 8](https://hendrieepis.github.io/esp32-buku-catatan/kode-alat/).
 
 | File | Yang baru |
 |---|---|

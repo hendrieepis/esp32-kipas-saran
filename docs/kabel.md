@@ -1,6 +1,6 @@
 # Tes kabel jumper
 
-Halaman ini ada karena kejadian sungguhan waktu [episode 6](https://hendrieepis.github.io/esp32-kipas-suhu/) dibuat.
+Halaman ini ada karena kejadian sungguhan waktu [episode 7](https://hendrieepis.github.io/esp32-kipas-suhu/) dibuat.
 
 Jam 03.56 suhunya masih terbaca. Jam 04.03, jawabannya begini:
 

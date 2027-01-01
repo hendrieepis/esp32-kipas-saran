@@ -1,6 +1,6 @@
 # Cara kerjanya
 
-Alatnya tetap mencatat satu baris tiap 5 menit, seperti di [episode 7](https://hendrieepis.github.io/esp32-buku-catatan/cara-kerja/). Yang baru: bukunya sekarang **dibaca**, bukan cuma ditulis.
+Alatnya tetap mencatat satu baris tiap 5 menit, seperti di [episode 8](https://hendrieepis.github.io/esp32-buku-catatan/cara-kerja/). Yang baru: bukunya sekarang **dibaca**, bukan cuma ditulis.
 
 ## Apa yang dicari di buku?
 
@@ -25,7 +25,7 @@ Misalnya kalian menyalakan kipas lima kali, di suhu 29, 29, 30, 29, lalu sekali 
 | Rata-rata | (29 + 29 + 30 + 29 + 40) : 5 = **31,4** |
 | Median | diurutkan jadi 29, 29, **29**, 30, 40. Yang di tengah **29** |
 
-Satu hari yang aneh tidak ikut mengubah aturan kalian. Di episode 7 kita memilih rata-rata karena angkanya banyak dan alatnya cukup mengingat dua. Di sini angkanya sedikit dan sudah tersimpan di buku, jadi median lebih cocok. [Bandingannya di sini](https://hendrieepis.github.io/esp32-buku-catatan/rata-rata/).
+Satu hari yang aneh tidak ikut mengubah aturan kalian. Di episode 8 kita memilih rata-rata karena angkanya banyak dan alatnya cukup mengingat dua. Di sini angkanya sedikit dan sudah tersimpan di buku, jadi median lebih cocok. [Bandingannya di sini](https://hendrieepis.github.io/esp32-buku-catatan/rata-rata/).
 
 ## Kipas nyala 32 kali?
 
@@ -35,7 +35,7 @@ Awalnya AI kami beri kebebasan menulis alasannya sendiri. Waktu diuji dengan cat
 
 Kelihatannya meyakinkan. Padahal usulannya **nyala di 32°C, mati di 31°C**. Itu derajat, bukan berapa kali.
 
-[Pemeriksa angka dari episode 7](https://hendrieepis.github.io/esp32-buku-catatan/kode-server/#5-penjaga-angka) pun meloloskannya, karena angka 32 dan 31 memang ada di bahannya. Yang tertukar artinya.
+[Pemeriksa angka dari episode 8](https://hendrieepis.github.io/esp32-buku-catatan/kode-server/#5-penjaga-angka) pun meloloskannya, karena angka 32 dan 31 memang ada di bahannya. Yang tertukar artinya.
 
 Jadi tugas AI dipersempit:
 

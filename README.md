@@ -10,7 +10,7 @@ Sekali sehari, mulai jam 7 pagi, server membaca buku catatan kipas. Kalau aturan
 
 ## Cara singkat
 
-1. **Sudah punya [episode 7](https://github.com/hendrieepis/esp32-buku-catatan)?** Kabelnya tetap. Salin `include/secrets.h` yang lama, upload program ini, ganti isi `Code.gs` dengan `server/Kode.gs`, jalankan `buatBuku` sekali lagi, lalu terbitkan **New version**. [Rinciannya](https://hendrieepis.github.io/esp32-kipas-saran/langkah/#jalan-pintas-dari-episode-7).
+1. **Sudah punya [episode 8](https://github.com/hendrieepis/esp32-buku-catatan)?** Kabelnya tetap. Salin `include/secrets.h` yang lama, upload program ini, ganti isi `Code.gs` dengan `server/Kode.gs`, jalankan `buatBuku` sekali lagi, lalu terbitkan **New version**. [Rinciannya](https://hendrieepis.github.io/esp32-kipas-saran/langkah/#jalan-pintas-dari-episode-8).
 2. **Baru mulai di sini?** Ikuti [langkah demi langkah](https://hendrieepis.github.io/esp32-kipas-saran/langkah/).
 
 Tidak ada yang perlu diubah? Dia diam, dan token AI tidak terpakai.
@@ -25,4 +25,4 @@ DEEPSEEK_API_KEY=... node uji/uji_kalimat.mjs        # tiap kalimat 5 kali
 DEEPSEEK_API_KEY=... node uji/uji_saran.mjs          # saran dari catatan tiruan
 ```
 
-Video: [episode 8 seri ESP32 + AI](https://youtu.be/EmFRVJ7HwFs). Lanjutan dari [esp32-buku-catatan](https://github.com/hendrieepis/esp32-buku-catatan). Lisensi: [MIT](LICENSE).
+Video: [episode 9 seri ESP32 + AI](https://youtu.be/SdH8Mn7PvUg). Lanjutan dari [esp32-buku-catatan](https://github.com/hendrieepis/esp32-buku-catatan). Lisensi: [MIT](LICENSE).

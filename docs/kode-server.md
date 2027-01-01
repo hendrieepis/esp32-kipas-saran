@@ -1,6 +1,6 @@
 # Bedah kode server
 
-Semuanya ada di `server/Kode.gs`. Halaman ini membahas yang **baru**: sarannya. Mencatat dan bercerita sudah dibedah di [episode 7](https://hendrieepis.github.io/esp32-buku-catatan/kode-server/).
+Semuanya ada di `server/Kode.gs`. Halaman ini membahas yang **baru**: sarannya. Mencatat dan bercerita sudah dibedah di [episode 8](https://hendrieepis.github.io/esp32-buku-catatan/kode-server/).
 
 ## 1. Sekali sehari saja
 

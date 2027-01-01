@@ -2,7 +2,7 @@
 
 Kerjakan berurutan. Tiap langkah ada tanda berhasilnya, jadi kalau macet, kalian tahu macetnya di mana.
 
-Alat episode 7 sudah jalan? Langsung ke [jalan pintas](#jalan-pintas-dari-episode-7).
+Alat episode 8 sudah jalan? Langsung ke [jalan pintas](#jalan-pintas-dari-episode-8).
 
 | Langkah | Hasilnya |
 |---|---|
@@ -279,14 +279,14 @@ Biarkan alatnya menyala. Mulai jam 7 pagi, bukunya dicek sekali.
 DEEPSEEK_API_KEY=... node uji/uji_saran.mjs
 ```
 
-## Jalan pintas dari episode 7
+## Jalan pintas dari episode 8
 
 Kabel dan sensornya tidak berubah. Buku yang lama tetap dipakai.
 
 **Alatnya:**
 
 1. Kerjakan [langkah 1](#1-ambil-programnya).
-2. Salin `include/secrets.h` dari folder episode 7 ke folder `include` yang baru. Isinya sama persis.
+2. Salin `include/secrets.h` dari folder episode 8 ke folder `include` yang baru. Isinya sama persis.
 3. `ZONA` kalian bukan `WIB-7`? Ganti lagi di `src/main.cpp`.
 4. **Upload**. Aturan suhu yang lama tetap tersimpan.
 
@@ -298,9 +298,9 @@ Kabel dan sensornya tidak berubah. Buku yang lama tetap dipakai.
 4. Pilih fungsi **buatBuku**, lalu klik **Run**. Bukunya tidak dibuat ulang. Cuma ditambah satu judul kolom: **Oleh orang (kali)**.
 5. Terbitkan, seperti di bawah ini.
 
-Catatan episode 7 ikut dihitung, jadi kalian tidak mulai dari nol. Kolom barunya terisi mulai sekarang.
+Catatan episode 8 ikut dihitung, jadi kalian tidak mulai dari nol. Kolom barunya terisi mulai sekarang.
 
-Dari episode 6? Caranya sama. Bedanya, `buatBuku` akan [meminta izin](#izin-google-sheets) dan membuat buku yang baru.
+Dari episode 7? Caranya sama. Bedanya, `buatBuku` akan [meminta izin](#izin-google-sheets) dan membuat buku yang baru.
 
 ### Terbitkan New version
 
