@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Tutorial kipas ESP32-C6 yang membaca buku catatannya sendiri, lalu mengusulkan aturan suhu lewat Telegram dengan bantuan AI" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kipas-saran/" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Kipas yang Memberi Saran</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Kenapa perlu";
+        var mkdocs_page_input_path = "index.md";
+        var mkdocs_page_url = "/esp32-kipas-saran/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="." class="icon icon-home"> Kipas yang Memberi Saran
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Kenapa perlu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#idenya-rapat-pagi-di-pos-ronda">Idenya: rapat pagi di pos ronda</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#yang-akan-kalian-pelajari">Yang akan kalian pelajari</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="kode-server/">Bedah kode server</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="kabel/">Tes kabel jumper</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href=".">Kipas yang Memberi Saran</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Kenapa perlu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="kipasku-mulai-kasih-saran">Kipasku mulai kasih saran</h1>
+<p><img alt="Pak RT membacakan buku ronda ke warga" src="gambar/rapat.png" /></p>
+<p>Aturan suhu itu selama ini kita yang menebak. Nyala di 30, mati di 28. Sudah pas belum? Tidak ada yang tahu, padahal jawabannya ada di <a href="https://hendrieepis.github.io/esp32-buku-catatan/">buku catatan</a> kipasnya.</p>
+<p>Di sini bukunya dibaca sekali sehari. Kalau ada yang bisa lebih pas, kalian mendapat pesan seperti ini:</p>
+<blockquote>
+<p><strong>Bot:</strong> Saran: Dalam 24 jam terakhir kipas menyala sendiri 24 kali. Biar kipas nggak terlalu sering nyala-mati dan kamar tetap nyaman.<br>
+Mau diubah jadi begini?<br>
+- Nyala mulai 30°C<br>
+- Mati di 27°C<br>
+Sekarang nyala 30°C, mati 28°C.<br>
+Balas ya atau tidak.</p>
+</blockquote>
+<p>Contoh itu dari pengujian dengan <strong>catatan tiruan</strong>. Kalimat keduanya ditulis AI yang asli.</p>
+<h2 id="idenya-rapat-pagi-di-pos-ronda">Idenya: rapat pagi di pos ronda</h2>
+<p>Tiap pagi buku ronda dibaca, lalu Pak RT menyampaikan <strong>usulan</strong> ke warga. Usulan, bukan perintah. Warga bilang ya, baru aturannya berubah.</p>
+<table>
+<thead>
+<tr>
+<th>Tugas</th>
+<th>Dikerjakan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Membaca buku dan menghitung usulannya</td>
+<td>program</td>
+</tr>
+<tr>
+<td>Memilih satu usulan, menulis satu kalimat manfaatnya</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>Memeriksa lagi batas suhunya</td>
+<td>alat</td>
+</tr>
+<tr>
+<td>Memutuskan</td>
+<td><strong>kalian</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Blok diagram: buku dibaca, program menghitung usulan, AI memilih, kalian menjawab ya atau tidak" src="gambar/alur.svg" /></p>
+<h2 id="yang-akan-kalian-pelajari">Yang akan kalian pelajari</h2>
+<ul>
+<li>mencari pola di data yang sudah kalian kumpulkan,</li>
+<li>memakai median untuk kebiasaan orang,</li>
+<li>membatasi tugas AI supaya tidak bisa <a href="cara-kerja/#kipas-nyala-32-kali">menukar arti angka</a>,</li>
+<li>membuat perubahan yang selalu menunggu persetujuan.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Kapan tidak perlu?</p>
+<p>Kalau kalian memakai jadwal jam, bukan aturan suhu, sarannya belum berlaku.</p>
+</div>
+<p><a class="tombol" href="persiapan/">Mulai dari yang disiapkan</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="persiapan/" class="btn btn-neutral float-right" title="Yang disiapkan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kipas-saran" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+      <span><a href="persiapan/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2027-01-01 08:58:57.653403+00:00
+-->

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kipas-saran/langkah/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Langkah demi langkah - Kipas yang Memberi Saran</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Langkah demi langkah";
+        var mkdocs_page_input_path = "langkah.md";
+        var mkdocs_page_url = "/esp32-kipas-saran/langkah/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kipas yang Memberi Saran
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Langkah demi langkah</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-ambil-programnya">1. Ambil programnya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-pasang-sensornya">2. Pasang sensornya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-buat-bot">3. Buat bot</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-buat-proyek-servernya">4. Buat proyek servernya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-simpan-kunci-dan-token">5. Simpan kunci dan token</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-cari-nomor-kalian">6. Cari nomor kalian</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-buat-kartu">7. Buat kartu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-buat-buku-catatannya">8. Buat buku catatannya</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#izin-google-sheets">Izin Google Sheets</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#9-terbitkan-servernya">9. Terbitkan servernya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#10-isi-secretsh-dan-upload">10. Isi secrets.h dan upload</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#11-tunggu-baris-pertama">11. Tunggu baris pertama</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#12-buat-aturan-suhunya">12. Buat aturan suhunya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#13-tanya-sarannya">13. Tanya sarannya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#14-biarkan-sampai-besok">14. Biarkan sampai besok</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#jalan-pintas-dari-episode-8">Jalan pintas dari episode 8</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#terbitkan-new-version">Terbitkan New version</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-server/">Bedah kode server</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kabel/">Tes kabel jumper</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kipas yang Memberi Saran</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Langkah demi langkah</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="langkah-demi-langkah">Langkah demi langkah</h1>
+<p>Kerjakan berurutan. Tiap langkah ada tanda berhasilnya, jadi kalau macet, kalian tahu macetnya di mana.</p>
+<p>Alat episode 8 sudah jalan? Langsung ke <a href="#jalan-pintas-dari-episode-8">jalan pintas</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Hasilnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#1-ambil-programnya">1. Ambil programnya</a></td>
+<td>kodenya ada di laptop</td>
+</tr>
+<tr>
+<td><a href="#2-pasang-sensornya">2. Pasang sensornya</a></td>
+<td>alatnya punya indra</td>
+</tr>
+<tr>
+<td><a href="#3-buat-bot">3. Buat bot</a></td>
+<td>alatnya punya kotak surat</td>
+</tr>
+<tr>
+<td><a href="#4-buat-proyek-servernya">4. Buat proyek servernya</a></td>
+<td>kodenya ada di Google</td>
+</tr>
+<tr>
+<td><a href="#5-simpan-kunci-dan-token">5. Simpan kunci dan token</a></td>
+<td>rahasianya di server</td>
+</tr>
+<tr>
+<td><a href="#6-cari-nomor-kalian">6. Cari nomor kalian</a></td>
+<td>cuma kalian yang dituruti</td>
+</tr>
+<tr>
+<td><a href="#7-buat-kartu">7. Buat kartu</a></td>
+<td>alatnya punya kartu</td>
+</tr>
+<tr>
+<td><a href="#8-buat-buku-catatannya">8. Buat buku catatannya</a></td>
+<td>bukunya ada di Google Sheets</td>
+</tr>
+<tr>
+<td><a href="#9-terbitkan-servernya">9. Terbitkan servernya</a></td>
+<td>server punya alamat</td>
+</tr>
+<tr>
+<td><a href="#10-isi-secretsh-dan-upload">10. Isi secrets.h dan upload</a></td>
+<td>alat tahu ke mana bertanya</td>
+</tr>
+<tr>
+<td><a href="#11-tunggu-baris-pertama">11. Tunggu baris pertama</a></td>
+<td><strong>catatan pertama masuk</strong></td>
+</tr>
+<tr>
+<td><a href="#12-buat-aturan-suhunya">12. Buat aturan suhunya</a></td>
+<td>ada yang bisa diperbaiki</td>
+</tr>
+<tr>
+<td><a href="#13-tanya-sarannya">13. Tanya sarannya</a></td>
+<td>bot membaca bukunya</td>
+</tr>
+<tr>
+<td><a href="#14-biarkan-sampai-besok">14. Biarkan sampai besok</a></td>
+<td><strong>sarannya datang sendiri</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-ambil-programnya">1. Ambil programnya</h2>
+<ol>
+<li>Di VS Code, tekan <code>Ctrl+Shift+P</code>, ketik <code>Git: Clone</code>, lalu tekan Enter.</li>
+<li>Tempel alamat ini, lalu tekan Enter: <code>https://github.com/hendrieepis/esp32-kipas-saran.git</code></li>
+<li>Pilih folder tempat menyimpannya, lalu klik <strong>Open</strong>.</li>
+</ol>
+<p><strong>Berhasil kalau</strong> di sisi kiri terlihat folder <code>include</code>, <code>server</code>, dan <code>src</code>.</p>
+<h2 id="2-pasang-sensornya">2. Pasang sensornya</h2>
+<ol>
+<li><strong>Cabut kabel USB</strong> dari papan.</li>
+<li>Punya multimeter? <a href="../kabel/#cara-mengetesnya">Tes dulu ketiga kabelnya</a>. Dua menit di sini bisa menghemat satu jam mencari kesalahan.</li>
+<li>
+<p>Sambungkan tiga kabelnya:</p>
+<table>
+<thead>
+<tr>
+<th>Kaki DHT11</th>
+<th>Ke ESP32-C6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC, atau <code>+</code></td>
+<td>3V3</td>
+</tr>
+<tr>
+<td>GND, atau <code>-</code></td>
+<td>GND</td>
+</tr>
+<tr>
+<td>DATA, <code>OUT</code>, atau <code>S</code></td>
+<td>pin 6</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="VCC ke 3V3, GND ke GND, DATA ke pin 6" src="../gambar/pasang.svg" /></p>
+</li>
+<li>
+<p>Cocokkan sekali lagi dengan <strong>tulisan di modul kalian</strong>, bukan dengan urutan di gambar. Urutan kakinya bisa berbeda.</p>
+</li>
+<li>Baru colok lagi USB-nya.</li>
+</ol>
+<p><strong>Kenapa 3V3, bukan 5V?</strong> Pin ESP32-C6 dibuat untuk 3,3 volt. Kalau modulnya diberi 5V, kaki datanya bisa ikut 5V.</p>
+<p><strong>Berhasil kalau</strong> modulnya tidak panas waktu disentuh. Panas? Cabut segera, kemungkinan VCC dan GND tertukar.</p>
+<h2 id="3-buat-bot">3. Buat bot</h2>
+<p>Bot itu akun Telegram khusus untuk alat. Membuatnya cukup dengan mengobrol.</p>
+<ol>
+<li>Di Telegram, cari <strong>BotFather</strong> yang bercentang biru, lalu kirim <code>/newbot</code>.</li>
+<li>Kirim nama botnya, bebas. Misalnya <code>Kipas Kamar</code>.</li>
+<li>Kirim username-nya. Harus berakhiran <code>bot</code>, dan cuma boleh huruf, angka, dan garis bawah. Misalnya <code>nama_kalian_bot</code>.</li>
+<li>
+<p>BotFather membalas dengan token, bentuknya seperti ini:</p>
+<pre><code>Done! Congratulations on your new bot.
+Use this token to access the HTTP API:
+1234567890:HURUF-DAN-ANGKA-PANJANG
+</code></pre>
+</li>
+<li>
+<p>Buka bot kalian lewat link <code>t.me/...</code> di balasan itu, lalu tekan <strong>Start</strong>.</p>
+</li>
+</ol>
+<p><strong>Berhasil kalau</strong> obrolan dengan bot kalian terbuka. Botnya belum menjawab, dan itu wajar.</p>
+<p><strong>Ditolak "Sorry, this username is invalid"?</strong> Biasanya karena tanda hubung. <code>nama-kalian-bot</code> ditolak, <code>nama_kalian_bot</code> boleh.</p>
+<p><strong>Tokennya rahasia.</strong> Yang memegangnya bisa membaca pesan dan membalas atas nama bot kalian. Telanjur tersebar? Kirim <code>/revoke</code> ke BotFather, lalu pakai token yang baru.</p>
+<h2 id="4-buat-proyek-servernya">4. Buat proyek servernya</h2>
+<ol>
+<li>
+<p>Buka <a href="https://script.google.com/">script.google.com</a>, lalu klik <strong>New project</strong>.</p>
+<p><img alt="Tombol New project" src="../gambar/01-proyek-baru.png" /></p>
+</li>
+<li>
+<p>Klik "Untitled project" dan beri nama, misalnya <code>esp32-ai-telegram</code>.</p>
+</li>
+<li>
+<p>Hapus semua isi <code>Code.gs</code> sampai kosong.</p>
+<p><img alt="Code.gs yang sudah dikosongkan" src="../gambar/02-kosongkan.png" /></p>
+</li>
+<li>
+<p>Tempel semua isi <code>server/Kode.gs</code>, lalu tekan <code>Ctrl+S</code>.</p>
+</li>
+</ol>
+<p><strong>Berhasil kalau</strong> tulisan "Unsaved changes" hilang.</p>
+<h2 id="5-simpan-kunci-dan-token">5. Simpan kunci dan token</h2>
+<ol>
+<li>
+<p>Klik <strong>Project Settings</strong>, ikon gerigi di sisi kiri.</p>
+<p><img alt="Menu Project Settings" src="../gambar/03-project-settings.png" /></p>
+</li>
+<li>
+<p>Gulir ke paling bawah, sampai <strong>Script Properties</strong>, lalu klik <strong>Add script property</strong>.</p>
+</li>
+<li>
+<p>Isi dua baris. Nama di kolom <strong>Property</strong> harus persis, dan <strong>Value</strong> tanpa tanda kutip:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEEPSEEK_API_KEY</code></td>
+<td>kunci DeepSeek</td>
+</tr>
+<tr>
+<td><code>TOKEN_BOT</code></td>
+<td>token dari BotFather</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Mengisi DEEPSEEK_API_KEY dan TOKEN_BOT, isinya ditutup" src="../gambar/04-rahasia.png" /></p>
+</li>
+<li>
+<p>Klik <strong>Save script properties</strong> (5).</p>
+</li>
+</ol>
+<p><strong>Kenapa tidak ditulis di kode?</strong> Kode sering disalin, dibagikan, atau masuk screenshot. Kalau terpisah, rahasianya tidak ikut.</p>
+<h2 id="6-cari-nomor-kalian">6. Cari nomor kalian</h2>
+<p>Siapa saja bisa mengirim pesan ke bot kalian. Jadi server perlu tahu nomor Telegram kalian, supaya yang lain diabaikan.</p>
+<ol>
+<li>
+<p>Klik ikon <code>&lt; &gt;</code> untuk kembali ke kode (1). Buka pilihan fungsi di sebelah <strong>Debug</strong>, lalu pilih <strong>lihatPengirim</strong> (2).</p>
+<p><img alt="Memilih lihatPengirim" src="../gambar/05-lihat-pengirim.png" /></p>
+</li>
+<li>
+<p>Klik <strong>Run</strong>.</p>
+<p><img alt="Tombol Run" src="../gambar/06-run.png" /></p>
+</li>
+<li>
+<p>Google meminta izin, jadi klik <strong>Review permissions</strong>, lalu pilih akun kalian.</p>
+<p><img alt="Tombol Review permissions" src="../gambar/16-izin-review.png" /></p>
+</li>
+<li>
+<p>Muncul "Google hasn't verified this app"? Pastikan email yang tertulis email kalian sendiri. Klik <strong>Advanced</strong>, lalu <strong>Go to esp32-ai-telegram (unsafe)</strong>.</p>
+<p><img alt="Peringatan aplikasi belum diverifikasi, emailnya ditutup" src="../gambar/17-izin-belum.png" /></p>
+<p><strong>Kenapa muncul?</strong> Karena program ini belum didaftarkan ke Google. Aman, karena yang membuat kalian sendiri. Kalau emailnya milik orang lain, jangan dilanjutkan.</p>
+</li>
+<li>
+<p>Ada dua izin yang diminta: <strong>Connect to an external service</strong> untuk menghubungi Telegram dan DeepSeek, dan izin <strong>Google Sheets</strong> untuk buku catatannya. Ada kotak centangnya? Centang dua-duanya. Lalu klik <strong>Continue</strong>.</p>
+</li>
+<li>
+<p>Sekarang kirim <code>halo</code> ke bot kalian. Fungsinya menunggu 20 detik. Terlewat? Klik <strong>Run</strong> lagi, lalu kirim lagi.</p>
+</li>
+<li>
+<p>Nomor kalian muncul di <strong>Execution log</strong>, setelah nama kalian. Salin angkanya.</p>
+<p><img alt="Nomor pengirim di Execution log, ditutup" src="../gambar/10-nomor.png" /></p>
+<p>Di log kalian ada dua baris tambahan di atasnya: nama bot, dan tulisan "Menunggu". Pastikan nama botnya benar.</p>
+</li>
+<li>
+<p>Kembali ke <strong>Project Settings</strong>, tambahkan satu baris lagi: <code>ID_PEMILIK</code>, isinya angka tadi. Klik <strong>Save script properties</strong>.</p>
+<p><img alt="Script Properties dengan ID_PEMILIK" src="../gambar/11-id-pemilik.png" /></p>
+</li>
+</ol>
+<p><strong>Berhasil kalau</strong> di Script Properties sekarang ada tiga baris.</p>
+<p><strong>Muncul <code>telegram 401</code>?</strong> Tokennya salah salin. Ambil lagi dari BotFather, lalu perbaiki <code>TOKEN_BOT</code>.</p>
+<h2 id="7-buat-kartu">7. Buat kartu</h2>
+<ol>
+<li>Kembali ke kode, pilih fungsi <strong>buatKartu</strong>, lalu klik <strong>Run</strong>.</li>
+<li>
+<p>Salin kode panjang setelah <code>Kartu untuk kamar-adit:</code>.</p>
+<p><img alt="Kartu di Execution log, nomornya ditutup" src="../gambar/12-kartu.png" /></p>
+</li>
+</ol>
+<p><strong>Berhasil kalau</strong> kartunya muncul di <strong>Execution log</strong>.</p>
+<p>Kartunya telanjur masuk screenshot? Jalankan <code>buatKartu</code> sekali lagi. Yang lama langsung tidak berlaku.</p>
+<h2 id="8-buat-buku-catatannya">8. Buat buku catatannya</h2>
+<p>Alatnya mencatat suhu tiap 5 menit ke Google Sheets. Bukunya dibuat oleh server, sekali saja.</p>
+<ol>
+<li>Di kode, buka pilihan fungsi di sebelah <strong>Debug</strong>, lalu pilih <strong>buatBuku</strong>. Letaknya di dekat akhir daftar, jadi gulir ke bawah.</li>
+<li>Klik <strong>Run</strong>. Diminta izin? Ikuti <a href="#izin-google-sheets">cara memberi izin Google Sheets</a>.</li>
+<li>
+<p>Link bukunya muncul di <strong>Execution log</strong>. Buka link itu.</p>
+<p><img alt="Link buku catatan di Execution log, alamatnya ditutup" src="../gambar/19-buku-jadi.png" /></p>
+</li>
+</ol>
+<p><strong>Berhasil kalau</strong> bukunya terbuka, dan baris pertamanya berisi Waktu, Suhu, Lembap, Kipas nyala, Mulai nyala, dan Oleh orang.</p>
+<p><strong>buatBuku tidak ada di daftar?</strong> Biasanya kodenya belum tersimpan. Tekan <code>Ctrl+S</code>, tunggu tulisan "Unsaved changes" hilang, lalu muat ulang halamannya dengan <code>F5</code>.</p>
+<h3 id="izin-google-sheets">Izin Google Sheets</h3>
+<ol>
+<li>
+<p>Klik <strong>Review permissions</strong>, lalu pilih akun kalian.</p>
+<p><img alt="Tombol Review permissions" src="../gambar/16-izin-review.png" /></p>
+</li>
+<li>
+<p>Muncul "Google hasn't verified this app"? Klik <strong>Advanced</strong>. Pastikan emailnya email kalian sendiri, lalu klik <strong>Go to esp32-ai-telegram (unsafe)</strong> (1).</p>
+<p><img alt="Peringatan aplikasi belum diverifikasi, emailnya ditutup" src="../gambar/17-izin-belum.png" /></p>
+</li>
+<li>
+<p>Izinnya tertulis <strong>See, edit, create, and delete all your Google Sheets spreadsheets</strong>. Klik <strong>Continue</strong>.</p>
+<p><img alt="Izin Google Sheets, foto dan emailnya ditutup" src="../gambar/18-izin-sheets.png" /></p>
+</li>
+</ol>
+<p><strong>Kok "semua spreadsheet"?</strong> Memang begitu bunyi izinnya, dan izinnya memang seluas itu. Kode kita cuma membuka satu buku, yaitu yang dibuat <code>buatBuku</code>. Kalian bisa memeriksanya sendiri: cari <code>SpreadsheetApp</code> di <code>Kode.gs</code>. Karena itu, jangan menempel kode dari orang yang tidak kalian percaya ke proyek ini.</p>
+<p>Berubah pikiran? Izinnya bisa dicabut di pengaturan akun Google kalian.</p>
+<h2 id="9-terbitkan-servernya">9. Terbitkan servernya</h2>
+<ol>
+<li>
+<p>Klik <strong>Deploy</strong>, lalu <strong>New deployment</strong>.</p>
+<p><img alt="Menu New deployment" src="../gambar/13-new-deployment.png" /></p>
+</li>
+<li>
+<p>Klik gerigi di sebelah <strong>Select type</strong> (1), pilih <strong>Web app</strong> (2).</p>
+</li>
+<li>
+<p><strong>Execute as</strong> diisi <strong>Me</strong> (3), dan <strong>Who has access</strong> diisi <strong>Anyone</strong> (4). Lalu klik <strong>Deploy</strong> (5).</p>
+<p><img alt="Pengaturan deployment, emailnya ditutup" src="../gambar/14-deploy.png" /></p>
+</li>
+<li>
+<p>Salin <strong>Web app URL</strong> yang berakhiran <code>/exec</code>, lalu klik <strong>Done</strong>.</p>
+<p><img alt="Web app URL, alamatnya ditutup" src="../gambar/15-alamat.png" /></p>
+</li>
+</ol>
+<p><strong>Berhasil kalau</strong> kalian punya alamat yang diawali <code>https://script.google.com/macros/s/</code>.</p>
+<p><strong>Kenapa Anyone?</strong> ESP32 tidak bisa login Google. Jadi siapa saja boleh mengetuk, tapi yang tidak punya kartu tidak dibukakan.</p>
+<p><strong>Mau membagikan screenshot?</strong> Tutup juga <strong>Deployment ID</strong>, bukan cuma URL-nya. Isinya sama dengan alamat server kalian.</p>
+<h2 id="10-isi-secretsh-dan-upload">10. Isi secrets.h dan upload</h2>
+<ol>
+<li>Di folder <code>include</code>, salin <code>secrets.example.h</code> menjadi <code>secrets.h</code>.</li>
+<li>
+<p>Isi kelimanya, tanda kutipnya jangan dihapus:</p>
+<pre><code>#define WIFI_NAMA "Wi-Fi rumah"
+#define WIFI_SANDI "password-nya"
+#define SERVER_URL "https://script.google.com/macros/s/.../exec"
+#define NAMA_ALAT "kamar-adit"
+#define KARTU "kode panjang dari langkah 7"
+</code></pre>
+</li>
+<li>
+<p>Simpan, sambungkan papannya, lalu <strong>Upload</strong> dari PlatformIO dan buka <strong>Monitor</strong>.</p>
+</li>
+<li>
+<p>Tidak tinggal di zona WIB? Sebelum upload, ubah satu baris di <code>src/main.cpp</code>:</p>
+<pre><code>const char ZONA[] = "WIB-7";  // WITA-8 atau WIT-9, sesuai tempat alatnya
+</code></pre>
+<p>Tandanya memang minus. Itu cara penulisan zona waktu di ESP32, bukan salah ketik.</p>
+<p><code>ZONA</code> di <code>Kode.gs</code> juga perlu diganti: <code>Asia/Makassar</code> untuk WITA, <code>Asia/Jayapura</code> untuk WIT.</p>
+</li>
+</ol>
+<p><strong>Berhasil kalau</strong> di monitor muncul <code>Wi-Fi tersambung. Kirim pesan ke bot kalian.</code></p>
+<p><code>NAMA_ALAT</code> di sini harus sama dengan yang di <code>Kode.gs</code>. Token bot dan nomor Telegram kalian <strong>tidak</strong> diisi di sini.</p>
+<h2 id="11-tunggu-baris-pertama">11. Tunggu baris pertama</h2>
+<ol>
+<li>Biarkan alatnya menyala sekitar 5 menit.</li>
+<li>Buka bukunya. Cocokkan jam di baris yang baru dengan jam di HP.</li>
+</ol>
+<p><strong>Berhasil kalau</strong> ada baris baru, dan di monitor muncul <code>1 catatan tersimpan.</code></p>
+<p><strong>Barisnya ada, tapi suhunya kosong?</strong> Sensornya tidak terbaca. <a href="../kabel/">Tes kabelnya dulu</a>.</p>
+<p><strong>Tidak ada baris sama sekali?</strong> Biasanya karena servernya belum diterbitkan ulang. Kerjakan <a href="#terbitkan-new-version">New version</a>.</p>
+<h2 id="12-buat-aturan-suhunya">12. Buat aturan suhunya</h2>
+<p>Sarannya memperbaiki aturan suhu. Jadi aturannya harus ada dulu. Kirim ke bot:</p>
+<blockquote>
+<p>kalau kamar lebih dari 30 derajat nyalain, kalau sudah 28 matiin</p>
+</blockquote>
+<p>Bot menjawab dengan aturannya. Balas <strong>ya</strong>.</p>
+<p><strong>Berhasil kalau</strong> bot menjawab "Aturan suhu dipakai."</p>
+<p>Belum mau membuat aturan? Boleh. Kalau kalian menyuruh kipasnya menyala di 3 hari berbeda, dia bisa mengusulkan aturan pertama kalian.</p>
+<h2 id="13-tanya-sarannya">13. Tanya sarannya</h2>
+<blockquote>
+<p>ada saran nggak?</p>
+</blockquote>
+<p><strong>Berhasil kalau</strong> jawabannya seperti ini:</p>
+<blockquote>
+<p>Belum ada saran. Catatannya belum cukup, atau aturannya memang sudah pas.</p>
+</blockquote>
+<p>Itu wajar di hari pertama. Menilai aturan butuh catatan <strong>paling sedikit 12 jam</strong>.</p>
+<h2 id="14-biarkan-sampai-besok">14. Biarkan sampai besok</h2>
+<p>Biarkan alatnya menyala. Mulai jam 7 pagi, bukunya dicek sekali.</p>
+<ul>
+<li>Ada yang bisa lebih pas? Sarannya datang sendiri. Balas <strong>ya</strong> atau <strong>tidak</strong>.</li>
+<li>Tidak ada? Dia diam. Itu bukan rusak.</li>
+</ul>
+<p><strong>Mau melihat contohnya sekarang?</strong> Punya Node.js dan kunci DeepSeek? Jalankan ini di laptop. Catatannya tiruan, jadi tidak menyentuh buku kalian:</p>
+<pre><code class="language-bash">DEEPSEEK_API_KEY=... node uji/uji_saran.mjs
+</code></pre>
+<h2 id="jalan-pintas-dari-episode-8">Jalan pintas dari episode 8</h2>
+<p>Kabel dan sensornya tidak berubah. Buku yang lama tetap dipakai.</p>
+<p><strong>Alatnya:</strong></p>
+<ol>
+<li>Kerjakan <a href="#1-ambil-programnya">langkah 1</a>.</li>
+<li>Salin <code>include/secrets.h</code> dari folder episode 8 ke folder <code>include</code> yang baru. Isinya sama persis.</li>
+<li><code>ZONA</code> kalian bukan <code>WIB-7</code>? Ganti lagi di <code>src/main.cpp</code>.</li>
+<li><strong>Upload</strong>. Aturan suhu yang lama tetap tersimpan.</li>
+</ol>
+<p><strong>Servernya:</strong></p>
+<ol>
+<li>Buka <a href="https://github.com/hendrieepis/esp32-kipas-saran/blob/main/server/Kode.gs">isi Kode.gs yang baru</a>, lalu salin semuanya.</li>
+<li>Buka proyek kalian di <a href="https://script.google.com/">script.google.com</a>, hapus isi <code>Code.gs</code>, tempel kode tadi, lalu tekan <code>Ctrl+S</code>.</li>
+<li><code>NAMA_ALAT</code> kalian bukan <code>kamar-adit</code>, atau tidak tinggal di zona WIB? Ganti lagi di bagian atas kode.</li>
+<li>Pilih fungsi <strong>buatBuku</strong>, lalu klik <strong>Run</strong>. Bukunya tidak dibuat ulang. Cuma ditambah satu judul kolom: <strong>Oleh orang (kali)</strong>.</li>
+<li>Terbitkan, seperti di bawah ini.</li>
+</ol>
+<p>Catatan episode 8 ikut dihitung, jadi kalian tidak mulai dari nol. Kolom barunya terisi mulai sekarang.</p>
+<p>Dari episode 7? Caranya sama. Bedanya, <code>buatBuku</code> akan <a href="#izin-google-sheets">meminta izin</a> dan membuat buku yang baru.</p>
+<h3 id="terbitkan-new-version">Terbitkan New version</h3>
+<ol>
+<li>
+<p>Klik <strong>Deploy</strong>, lalu <strong>Manage deployments</strong>.</p>
+<p><img alt="Menu Manage deployments" src="../gambar/20-manage.png" /></p>
+</li>
+<li>
+<p>Klik ikon pensil di kanan atas. Di <strong>Version</strong> pilih <strong>New version</strong>.</p>
+<p><img alt="Ikon pensil dan pilihan New version, ID dan alamatnya ditutup" src="../gambar/21-new-version.png" /></p>
+</li>
+<li>
+<p>Gulir ke bawah. Pastikan <strong>Who has access</strong> tetap <strong>Anyone</strong>, lalu klik <strong>Deploy</strong>.</p>
+<p><img alt="Who has access berisi Anyone, emailnya ditutup" src="../gambar/22-anyone.png" /></p>
+</li>
+<li>
+<p>Muncul "Deployment successfully updated."? Klik <strong>Done</strong>.</p>
+<p><img alt="Deployment berhasil diperbarui, ID dan alamatnya ditutup" src="../gambar/23-terbit.png" /></p>
+</li>
+</ol>
+<p><strong>Jangan memakai New deployment.</strong> Alamatnya jadi baru, sedangkan alat kalian masih mengetuk alamat yang lama.</p>
+<p>Lanjutkan ke <a href="#13-tanya-sarannya">langkah 13</a>.</p>
+<p>Gambar 16 sampai 23 digambar ulang dari layar aslinya supaya tajam. Tampilan di layar kalian bisa sedikit berbeda.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../persiapan/" class="btn btn-neutral float-left" title="Yang disiapkan"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../cara-kerja/" class="btn btn-neutral float-right" title="Cara kerjanya">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kipas-saran" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../persiapan/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../cara-kerja/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

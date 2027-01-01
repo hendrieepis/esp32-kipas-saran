@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kipas-saran/kode-server/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Bedah kode server - Kipas yang Memberi Saran</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Bedah kode server";
+        var mkdocs_page_input_path = "kode-server.md";
+        var mkdocs_page_url = "/esp32-kipas-saran/kode-server/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kipas yang Memberi Saran
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Bedah kode server</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-sekali-sehari-saja">1. Sekali sehari saja</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-usulan-pertama-terlalu-sering-nyala-mati">2. Usulan pertama: terlalu sering nyala-mati</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-median-untuk-kebiasaan">3. Median untuk kebiasaan</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-ai-memilih-lalu-diperiksa">4. AI memilih, lalu diperiksa</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-yang-dikirim-ke-alat">5. Yang dikirim ke alat</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mengubah-server">Mengubah server</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kabel/">Tes kabel jumper</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kipas yang Memberi Saran</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Bedah kode server</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="bedah-kode-server">Bedah kode server</h1>
+<p>Semuanya ada di <code>server/Kode.gs</code>. Halaman ini membahas yang <strong>baru</strong>: sarannya. Mencatat dan bercerita sudah dibedah di <a href="https://hendrieepis.github.io/esp32-buku-catatan/kode-server/">episode 8</a>.</p>
+<h2 id="1-sekali-sehari-saja">1. Sekali sehari saja</h2>
+<p>Potongan dari <code>saranHarian</code>:</p>
+<pre><code class="language-js">  if (!aturan || !rahasia(&quot;BUKU&quot;) || jamnya &lt; JAM_SARAN || jamnya &gt;= 21 || simpan.getProperty(&quot;SARAN_HARI&quot;) === hari) return null;
+  simpan.setProperty(&quot;SARAN_HARI&quot;, hari);  // dicatat dulu, supaya kalau gagal tidak diulang terus
+</code></pre>
+<p>Tanda <code>||</code> dibaca "atau". Satu saja yang benar, langsung selesai: aturannya jadwal, bukunya belum ada, belum jam 7, sudah malam, atau hari ini sudah.</p>
+<p><strong>Kenapa dicatat dulu, baru dikerjakan?</strong> Alat menghubungi server terus-menerus. Kalau pekerjaannya gagal di tengah dan belum dicatat, dia mengulang tiap kali, dan token kalian ikut habis.</p>
+<h2 id="2-usulan-pertama-terlalu-sering-nyala-mati">2. Usulan pertama: terlalu sering nyala-mati</h2>
+<pre><code class="language-js">    const sendiri = r.kali - sehari.reduce((n, b) =&gt; n + b.orang, 0);
+    if (sendiri &gt;= 10 &amp;&amp; nyala - mati &lt; 4)
+</code></pre>
+<ul>
+<li><code>r.kali</code> berapa kali kipas mulai menyala dalam sehari.</li>
+<li>Dikurangi yang dinyalakan <strong>orang</strong>. Kalau kalian sendiri yang bolak-balik menyuruhnya, itu bukan salah aturannya.</li>
+<li><code>&amp;&amp;</code> dibaca "dan": dua-duanya harus benar.</li>
+</ul>
+<p>Isi usulannya, dipotong supaya kelihatan intinya:</p>
+<pre><code class="language-js">usulan.push({ nyala, mati: mati - 1, sebab: ..., guna: ... });
+</code></pre>
+<ul>
+<li><code>sebab</code> kalimat <strong>fakta</strong>, dirangkai program dari hasil hitungan.</li>
+<li><code>guna</code> kalimat <strong>cadangan</strong>, dipakai kalau kalimat dari AI ditolak.</li>
+</ul>
+<h2 id="3-median-untuk-kebiasaan">3. Median untuk kebiasaan</h2>
+<pre><code class="language-js">function tengah(angka) {  // median, supaya satu hari yang aneh tidak ikut menarik
+  const urut = angka.slice().sort((a, b) =&gt; a - b), n = urut.length &gt;&gt; 1;
+  return urut.length % 2 ? urut[n] : (urut[n - 1] + urut[n]) / 2;
+}
+</code></pre>
+<ul>
+<li><code>slice()</code> menyalin dulu, supaya urutan aslinya tidak berubah.</li>
+<li><code>&gt;&gt; 1</code> membagi dua dan membuang sisanya. Dari 5 angka, <code>n</code> jadi 2, yaitu angka ketiga, karena hitungannya mulai dari 0.</li>
+<li>Banyaknya genap? Yang di tengah ada dua, jadi diambil tengah-tengahnya.</li>
+</ul>
+<p>Harinya dihitung dengan <code>Set</code>, kumpulan yang tidak menerima isi kembar:</p>
+<pre><code class="language-js">  const hari = new Set(orang.map((b) =&gt; tanggal(b.waktu))).size;
+</code></pre>
+<p>Menyuruh kipas lima kali di hari yang sama tetap dihitung <strong>satu</strong> hari. Kebiasaan baru disebut kebiasaan kalau berulang.</p>
+<h2 id="4-ai-memilih-lalu-diperiksa">4. AI memilih, lalu diperiksa</h2>
+<pre><code class="language-js">    const j = JSON.parse(teks), u = usulan[j.pilih - 1];
+</code></pre>
+<p>AI cuma menyebut <strong>nomor</strong>. Aturannya diambil dari daftar kita, jadi AI tidak punya jalan untuk mengarang angka suhu.</p>
+<p>Syarat supaya kalimatnya dipakai, dipotong bagian awalnya:</p>
+<pre><code class="language-js">j.guna.length &lt;= 110 &amp;&amp; !/\d/.test(j.guna)
+</code></pre>
+<p><code>\d</code> artinya angka apa saja, dan <code>!</code> artinya tidak. Jadi: tidak kepanjangan, dan tidak ada satu angka pun.</p>
+<p>Nomornya ngawur, kalimatnya kepanjangan, atau AI-nya tidak menjawab? Sarannya tetap terkirim dengan usulan pertama dan kalimat dari program.</p>
+<h2 id="5-yang-dikirim-ke-alat">5. Yang dikirim ke alat</h2>
+<pre><code class="language-js">  return { kipas: &quot;suhu&quot;, nyala: pilihan.nyala, mati: pilihan.mati, saran: pilihan.sebab + &quot; &quot; + guna };
+</code></pre>
+<p>Bentuknya sama persis dengan waktu kalian membuat aturan sendiri, cuma ditambah <code>saran</code>. Karena itu dia lewat jalan yang sama: diperiksa alat, lalu ditanyakan ke kalian. Tidak ada jalan pintas khusus untuk AI.</p>
+<h2 id="mengubah-server">Mengubah server</h2>
+<p>Setelah mengubah <code>Kode.gs</code>: <strong>Deploy</strong>, <strong>Manage deployments</strong>, ikon pensil, <strong>New version</strong>, lalu <strong>Deploy</strong>.</p>
+<p>Sebelum itu, uji dulu di laptop. Perlu Node.js, tapi tidak perlu internet atau kunci:</p>
+<pre><code class="language-bash">node uji/uji_server.mjs
+</code></pre>
+<p><a class="tombol" href="../kode-alat/">Lanjut ke kode alatnya</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../cara-kerja/" class="btn btn-neutral float-left" title="Cara kerjanya"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../kode-alat/" class="btn btn-neutral float-right" title="Bedah kode alat">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kipas-saran" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../cara-kerja/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../kode-alat/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
